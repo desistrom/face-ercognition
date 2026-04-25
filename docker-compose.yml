@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  face-recognition:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: face-recognition-service:latest
+    container_name: face_recognition_service
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: "5000"
+      MODEL_NAME: "Facenet512"        # override: VGG-Face | Facenet | Facenet512
+      DETECTOR_BACKEND: "opencv"      # override: retinaface | mtcnn | ssd | dlib
+      LOG_LEVEL: "INFO"               # DEBUG | INFO | WARNING | ERROR
+    # /tmp is used for short-lived upload buffers; tmpfs keeps it in RAM only.
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    # Limit resources — tune to your host
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+        reservations:
+          memory: 512m
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s   # allow time for model warm-up on first start

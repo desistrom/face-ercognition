@@ -1,0 +1,24 @@
+# Face Recognition Microservice — pinned dependencies
+# Generated for Python 3.11
+
+# Web framework + server
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+
+# Data validation
+pydantic==2.7.1
+
+# Face recognition (pulls tensorflow, keras, opencv internally)
+deepface==0.0.93
+
+# Computer vision (headless — no GUI libs needed in container)
+opencv-python-headless==4.9.0.80
+
+# Deep learning backend (CPU-only — keeps image size manageable)
+tensorflow-cpu==2.16.2
+# Required by retinaface / deepface when using TensorFlow >= 2.16
+tf-keras==2.16.0
+
+# Numerical
+numpy==1.26.4
